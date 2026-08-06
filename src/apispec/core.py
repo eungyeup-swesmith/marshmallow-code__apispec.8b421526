@@ -78,7 +78,7 @@ class Components:
         return {
             COMPONENT_SUBSECTIONS[self.openapi_version.major][k]: v
             for k, v in self._subsections.items()
-            if v != {}
+            if v is not {}
         }
 
     def _register_component(
