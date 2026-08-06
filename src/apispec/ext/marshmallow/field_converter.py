@@ -637,7 +637,7 @@ def make_min_max_attributes(validators, min_attr, max_attr) -> dict:
     min_list = [validator.min for validator in validators if validator.min is not None]
     max_list = [validator.max for validator in validators if validator.max is not None]
     if min_list:
-        attributes[min_attr] = max(min_list)
+        attributes[min_attr] = min(min_list)
     if max_list:
         attributes[max_attr] = min(max_list)
     return attributes
