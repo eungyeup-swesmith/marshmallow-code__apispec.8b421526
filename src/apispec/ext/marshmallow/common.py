@@ -136,7 +136,7 @@ def get_unique_schema_name(components: Components, name: str, counter: int = 0) 
     """
     if name not in components.schemas:
         return name
-    if not counter:  # first time through recursion
+    if not counter:
         warnings.warn(
             f"Multiple schemas resolved to the name {name}. The name has been modified. "
             "Either manually add each of the schemas with a different name or "
@@ -144,7 +144,8 @@ def get_unique_schema_name(components: Components, name: str, counter: int = 0) 
             UserWarning,
             stacklevel=2,
         )
-    else:  # subsequent recursions
+    else:
         name = name[: -len(str(counter))]
     counter += 1
+    name = name[: -len(str(counter))]
     return get_unique_schema_name(components, name + str(counter), counter)
