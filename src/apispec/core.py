@@ -564,15 +564,12 @@ class APISpec:
         """
         seen = set()
         for parameter in [p for p in parameters if isinstance(p, dict)]:
-            # check missing name / location
             missing_attrs = [attr for attr in ("name", "in") if attr not in parameter]
             if missing_attrs:
                 raise InvalidParameterError(
                     f"Missing keys {missing_attrs} for parameter"
                 )
 
-            # OpenAPI Spec 3 and 2 don't allow for duplicated parameters
-            # A unique parameter is defined by a combination of a name and location
             unique_key = (parameter["name"], parameter["in"])
             if unique_key in seen:
                 raise DuplicateParameterError(
@@ -582,8 +579,7 @@ class APISpec:
                 )
             seen.add(unique_key)
 
-            # Add "required" attribute to path parameters
-            if parameter["in"] == "path":
+            if parameter["in"] == "path" and parameter.get("required", False):
                 parameter["required"] = True
 
         return parameters
