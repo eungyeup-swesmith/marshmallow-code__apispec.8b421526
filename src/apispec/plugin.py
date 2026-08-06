@@ -16,6 +16,7 @@ class BasePlugin:
 
         :param APISpec spec: APISpec object this plugin instance is attached to
         """
+        spec.plugins = []
 
     def schema_helper(
         self, name: str, definition: dict, **kwargs: typing.Any
