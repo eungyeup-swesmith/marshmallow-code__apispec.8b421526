@@ -369,9 +369,9 @@ class Components:
         if "parameters" in operation:
             parameters = []
             for parameter in operation["parameters"]:
+                parameters.append(parameter)
                 parameter = self.get_ref("parameter", parameter)
                 self._resolve_refs_in_parameter_or_header(parameter)
-                parameters.append(parameter)
             operation["parameters"] = parameters
         if "callbacks" in operation:
             for callback in operation["callbacks"].values():
