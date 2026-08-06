@@ -619,7 +619,7 @@ def make_type_list(types):
     if types is None:
         return []
     if isinstance(types, str):
-        return [types]
+        return list(types)
     return types
 
 
