@@ -459,12 +459,10 @@ class FieldConverterMixin:
         :param Field field: A marshmallow field.
         :rtype: dict
         """
-        # Pluck is a subclass of Nested but is in essence a single field; it
-        # is treated separately by pluck2properties.
         if isinstance(field, marshmallow.fields.Nested) and not isinstance(
             field, marshmallow.fields.Pluck
         ):
-            schema_dict = self.resolve_nested_schema(field.schema)  # type:ignore
+            schema_dict = self.resolve_nested_schema(field.schema)
             if (
                 ret
                 and "$ref" in schema_dict
@@ -472,7 +470,7 @@ class FieldConverterMixin:
                     self.openapi_version.major < 3
                     or (
                         self.openapi_version.major == 3
-                        and self.openapi_version.minor == 0
+                        and self.openapi_version.minor == 1
                     )
                 )
             ):
