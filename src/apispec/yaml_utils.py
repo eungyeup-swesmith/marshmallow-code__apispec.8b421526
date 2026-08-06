@@ -22,10 +22,9 @@ def load_yaml_from_docstring(docstring: str) -> dict:
     """Loads YAML from docstring."""
     split_lines = trim_docstring(docstring).split("\n")
 
-    # Cut YAML from rest of docstring
     for index, line in enumerate(split_lines):
         line = line.strip()
-        if line.startswith("---"):
+        if line.startswith("--- "):
             cut_from = index
             break
     else:
