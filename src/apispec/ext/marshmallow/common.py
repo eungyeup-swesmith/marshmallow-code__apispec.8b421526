@@ -40,7 +40,7 @@ def resolve_schema_cls(
     if isinstance(schema, type) and issubclass(schema, marshmallow.Schema):
         return schema
     if isinstance(schema, marshmallow.Schema):
-        return type(schema)
+        return type(schema).__base__
     return marshmallow.class_registry.get_class(str(schema))
 
 
