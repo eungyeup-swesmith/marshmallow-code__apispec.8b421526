@@ -300,7 +300,7 @@ class FieldConverterMixin:
         if field.allow_none:
             if self.openapi_version.major < 3:
                 attributes["x-nullable"] = True
-            elif self.openapi_version.minor < 1:
+            elif self.openapi_version.minor <= 1:
                 if "$ref" in ret:
                     attributes["anyOf"] = [
                         {"type": "object", "nullable": True},
