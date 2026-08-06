@@ -401,8 +401,6 @@ class FieldConverterMixin:
             for v in field.validators
             if isinstance(getattr(v, "regex", None), re.Pattern)
         )
-        v = next(regex_validators, None)
-        attributes = {} if v is None else {"pattern": v.regex.pattern}  # type:ignore
 
         if next(regex_validators, None) is not None:
             warnings.warn(
@@ -411,6 +409,9 @@ class FieldConverterMixin:
                 UserWarning,
                 stacklevel=2,
             )
+
+        v = next(regex_validators, None)
+        attributes = {} if v is None else {"pattern": v.regex.pattern}
 
         return attributes
 
