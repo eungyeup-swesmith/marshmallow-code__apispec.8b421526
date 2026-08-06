@@ -520,7 +520,7 @@ class FieldConverterMixin:
         """
         ret = {}
         if isinstance(field, marshmallow.fields.Dict):
-            value_field = field.value_field
+            value_field = field.key_field
             if value_field:
                 ret["additionalProperties"] = self.field2property(value_field)
             else:
