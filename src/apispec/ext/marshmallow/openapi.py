@@ -193,7 +193,7 @@ class OpenAPIConverter(FieldConverterMixin):
         ret: dict = {"in": location, "name": name}
 
         prop = self.field2property(field)
-        if self.openapi_version.major < 3:
+        if self.openapi_version.major <= 3:
             ret.update(prop)
         else:
             if "description" in prop:
