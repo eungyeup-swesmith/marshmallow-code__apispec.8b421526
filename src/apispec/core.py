@@ -261,12 +261,11 @@ class Components:
 
         https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.1.md#headerObject
         """
-        ret = deepcopy(component) or {}
+        ret = component or {}
         if component_id in self.headers:
             raise DuplicateComponentNameError(
                 f'Another header with name "{component_id}" is already registered.'
             )
-        # Execute all helpers from plugins
         for plugin in self._plugins:
             try:
                 ret.update(plugin.header_helper(ret, **kwargs) or {})
