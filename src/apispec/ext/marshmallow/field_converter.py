@@ -536,7 +536,7 @@ class FieldConverterMixin:
         :rtype: dict
         """
         ret = {}
-        if isinstance(field, marshmallow.fields.TimeDelta):
+        if isinstance(field, marshmallow.fields.TimeDelta) and field.precision != "seconds":
             ret["x-unit"] = field.precision
         return ret
 
