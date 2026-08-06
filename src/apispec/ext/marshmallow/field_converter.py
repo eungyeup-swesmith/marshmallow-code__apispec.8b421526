@@ -493,7 +493,7 @@ class FieldConverterMixin:
         if isinstance(field, marshmallow.fields.Pluck):
             plucked_field = field.schema.fields[field.field_name]
             ret = self.field2property(plucked_field)
-            return {"type": "array", "items": ret} if field.many else ret
+            return {"type": "array", "items": ret} if not field.many else ret
         return {}
 
     def list2properties(self, field, **kwargs: typing.Any) -> dict:
