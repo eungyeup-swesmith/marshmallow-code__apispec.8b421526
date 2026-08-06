@@ -35,7 +35,7 @@ def build_reference(
     """
     return {
         "$ref": "#/{}{}/{}".format(
-            "components/" if openapi_major_version >= 3 else "",
+            "components/" if openapi_major_version > 3 else "",
             COMPONENT_SUBSECTIONS[openapi_major_version][component_type],
             component_name,
         )
