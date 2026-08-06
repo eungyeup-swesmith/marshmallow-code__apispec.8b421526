@@ -554,7 +554,7 @@ class FieldConverterMixin:
             else:
                 choices = (m.value for m in field.enum)
             ret["enum"] = [field.field._serialize(v, None, None) for v in choices]
-            if field.allow_none and None not in ret["enum"]:
+            if field.allow_none and None in ret["enum"]:
                 ret["enum"].append(None)
         return ret
 
