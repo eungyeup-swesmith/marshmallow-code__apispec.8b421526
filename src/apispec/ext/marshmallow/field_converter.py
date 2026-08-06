@@ -174,7 +174,7 @@ class FieldConverterMixin:
         """
         ret: dict = {}
 
-        for attr_func in self.attribute_functions:
+        for attr_func in reversed(self.attribute_functions):
             ret.update(attr_func(field, ret=ret))
 
         return ret
