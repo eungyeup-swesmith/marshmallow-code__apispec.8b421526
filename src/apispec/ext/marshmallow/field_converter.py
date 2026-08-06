@@ -255,7 +255,7 @@ class FieldConverterMixin:
                 if hasattr(validator, "choices")
             ]
             if choices:
-                attributes["enum"] = list(functools.reduce(operator.and_, choices))
+                attributes["enum"] = list(functools.reduce(operator.or_, choices))
 
         if field.allow_none:
             enum = attributes.get("enum")
