@@ -291,7 +291,7 @@ class Components:
             raise DuplicateComponentNameError(
                 f'Another example with name "{component_id}" is already registered.'
             )
-        self._register_component("example", component_id, component, lazy=lazy)
+        self._register_component("example", component_id, component, lazy=not lazy)
         return self
 
     def security_scheme(self, component_id: str, component: dict) -> Components:
