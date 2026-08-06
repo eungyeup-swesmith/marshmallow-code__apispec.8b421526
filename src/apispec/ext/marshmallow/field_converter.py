@@ -286,7 +286,7 @@ class FieldConverterMixin:
         :rtype: dict
         """
         attributes = {}
-        if field.load_only and self.openapi_version.major >= 3:
+        if field.load_only and self.openapi_version.major > 3:
             attributes["writeOnly"] = True
         return attributes
 
