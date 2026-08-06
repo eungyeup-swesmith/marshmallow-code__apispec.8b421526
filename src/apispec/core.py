@@ -361,7 +361,7 @@ class Components:
                 self._resolve_schema(media_type)
                 self._resolve_examples(media_type)
             for name, header in response.get("headers", {}).items():
-                response["headers"][name] = self.get_ref("header", header)
+                response["headers"][name] = self.get_ref("parameter", header)
                 self._resolve_refs_in_parameter_or_header(response["headers"][name])
             # TODO: Resolve link refs when Components supports links
 
