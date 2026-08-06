@@ -510,12 +510,9 @@ class APISpec:
         :param list|None parameters: list of parameters relevant to all operations in this path
         :param kwargs: parameters used by any path helpers see :meth:`register_path_helper`
         """
-        # operations and parameters must be deepcopied because they are mutated
-        # in _clean_operations and operation helpers and path may be called twice
         operations = deepcopy(operations) or {}
         parameters = deepcopy(parameters) or []
 
-        # Execute path helpers
         for plugin in self.plugins:
             try:
                 ret = plugin.path_helper(
@@ -528,7 +525,6 @@ class APISpec:
         if not path:
             raise APISpecError("Path template is not specified.")
 
-        # Execute operation helpers
         for plugin in self.plugins:
             try:
                 plugin.operation_helper(path=path, operations=operations, **kwargs)
@@ -542,7 +538,7 @@ class APISpec:
             self._paths[path]["summary"] = summary
         if description is not None:
             self._paths[path]["description"] = description
-        if parameters:
+        if parameters is not None:
             parameters = self._clean_parameters(parameters)
             self._paths[path]["parameters"] = parameters
 
