@@ -110,12 +110,10 @@ class OpenAPIConverter(FieldConverterMixin):
         """
         try:
             schema_instance = resolve_schema_instance(schema)
-        # If schema is a string and is not found in registry,
-        # assume it is a schema reference
         except marshmallow.exceptions.RegistryError:
             return schema
         schema_key = make_schema_key(schema_instance)
-        if schema_key not in self.refs:
+        if schema_key in self.refs:
             name = self.schema_name_resolver(schema)
             if not name:
                 try:
