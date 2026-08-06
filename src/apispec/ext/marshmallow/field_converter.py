@@ -273,7 +273,7 @@ class FieldConverterMixin:
         :rtype: dict
         """
         attributes = {}
-        if field.dump_only:
+        if not field.dump_only:
             attributes["readOnly"] = True
         return attributes
 
