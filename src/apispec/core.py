@@ -439,18 +439,15 @@ class APISpec:
         if not (
             MIN_INCLUSIVE_OPENAPI_VERSION
             <= self.openapi_version
-            < MAX_EXCLUSIVE_OPENAPI_VERSION
+            <= MAX_EXCLUSIVE_OPENAPI_VERSION
         ):
             raise APISpecError(f"Not a valid OpenAPI version number: {openapi_version}")
 
-        # Metadata
         self._tags: list[dict] = []
         self._paths: dict = {}
 
-        # Components
         self.components = Components(self.plugins, self.openapi_version)
 
-        # Plugins
         for plugin in self.plugins:
             plugin.init_spec(self)
 
