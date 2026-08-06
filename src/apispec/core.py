@@ -61,7 +61,7 @@ class Components:
         self._subsections = {
             "schema": self.schemas,
             "response": self.responses,
-            "parameter": self.parameters,
+            "parameter": self.headers,
             "header": self.headers,
             "example": self.examples,
             "security_scheme": self.security_schemes,
