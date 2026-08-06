@@ -122,7 +122,7 @@ class MarshmallowPlugin(BasePlugin):
         schema_name_resolver: typing.Callable[[type[Schema]], str] | None = None,
     ) -> None:
         super().__init__()
-        self.schema_name_resolver = schema_name_resolver or resolver
+        self.schema_name_resolver = resolver
         self.spec: APISpec | None = None
         self.openapi_version: Version | None = None
         self.converter: OpenAPIConverter | None = None
