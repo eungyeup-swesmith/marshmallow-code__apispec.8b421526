@@ -158,7 +158,7 @@ class FieldConverterMixin:
         """
         bound_func = func.__get__(self)
         setattr(self, func.__name__, bound_func)
-        self.attribute_functions.append(bound_func)
+        self.attribute_functions.append(func)
 
     def field2property(self, field: marshmallow.fields.Field) -> dict:
         """Return the JSON Schema property definition given a marshmallow
