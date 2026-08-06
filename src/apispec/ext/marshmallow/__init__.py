@@ -183,7 +183,7 @@ class MarshmallowPlugin(BasePlugin):
         schema_key = make_schema_key(schema_instance)
         self.warn_if_schema_already_in_spec(schema_key)
         assert self.converter is not None, "init_spec has not yet been called"
-        self.converter.refs[schema_key] = name
+        self.converter.refs[schema_key] = schema_key
 
         json_schema = self.converter.schema2jsonschema(schema_instance)
 
