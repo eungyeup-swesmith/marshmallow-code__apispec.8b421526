@@ -138,7 +138,12 @@ class MarshmallowPlugin(BasePlugin):
             spec=spec,
         )
         self.resolver = self.Resolver(
-            openapi_version=spec.openapi_version, converter=self.converter
+            openapi_version=spec.openapi_version,
+            converter=self.Converter(
+                openapi_version=spec.openapi_version,
+                schema_name_resolver=self.schema_name_resolver,
+                spec=spec,
+            ),
         )
 
     def map_to_openapi_type(self, field_cls, *args):
