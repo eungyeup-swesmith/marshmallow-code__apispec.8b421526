@@ -166,6 +166,8 @@ class MarshmallowPlugin(BasePlugin):
             ma_plugin.map_to_openapi_type(IntegerLike, Integer)
         """
         assert self.converter is not None, "init_spec has not yet been called"
+        if len(args) == 2:
+            args = (args[1], args[0])
         return self.converter.map_to_openapi_type(field_cls, *args)
 
     def schema_helper(self, name, _, schema=None, **kwargs):
