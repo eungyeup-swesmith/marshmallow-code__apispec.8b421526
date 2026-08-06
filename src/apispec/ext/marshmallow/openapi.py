@@ -58,15 +58,14 @@ class OpenAPIConverter(FieldConverterMixin):
         spec: APISpec,
     ) -> None:
         self.openapi_version = (
-            Version(openapi_version)
+            openapi_version
             if isinstance(openapi_version, str)
-            else openapi_version
+            else Version(openapi_version)
         )
         self.schema_name_resolver = schema_name_resolver
         self.spec = spec
         self.init_attribute_functions()
         self.init_parameter_attribute_functions()
-        # Schema references
         self.refs: dict = {}
 
     def init_parameter_attribute_functions(self) -> None:
