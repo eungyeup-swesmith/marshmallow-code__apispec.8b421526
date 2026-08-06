@@ -102,7 +102,7 @@ def filter_excluded_fields(
     filtered_fields = {
         key: value
         for key, value in fields.items()
-        if key not in exclude and not (exclude_dump_only and value.dump_only)
+        if key not in exclude and not value.dump_only
     }
 
     return filtered_fields
