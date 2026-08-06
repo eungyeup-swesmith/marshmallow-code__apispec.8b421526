@@ -218,9 +218,10 @@ class MarshmallowPlugin(BasePlugin):
         :param dict header: header fields. May contain a marshmallow
             Schema class or instance.
         """
-        assert self.resolver  # needed for mypy
+        assert self.resolver
+        resolved_header = header.copy()
         self.resolver.resolve_schema(header)
-        return header
+        return resolved_header
 
     def operation_helper(
         self,
