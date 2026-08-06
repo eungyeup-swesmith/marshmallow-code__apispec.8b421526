@@ -85,7 +85,7 @@ class OpenAPIConverter(FieldConverterMixin):
             `OpenAPIConverter <apispec.ext.marshmallow.openapi.OpenAPIConverter>`
             instance.
             It will be called for each field in a schema with
-            `self <apispec.ext.marshmallow.openapi.OpenAPIConverter>` and a
+            `self <apispec.ext.marshmallow.openapi.OpenAPIConverter>` and
             `field <marshmallow.fields.Field>` instance
             positional arguments and `ret <dict>` keyword argument.
             May mutate `ret`.
@@ -94,7 +94,7 @@ class OpenAPIConverter(FieldConverterMixin):
         """
         bound_func = func.__get__(self)
         setattr(self, func.__name__, bound_func)
-        self.parameter_attribute_functions.append(bound_func)
+        self.parameter_attribute_functions.insert(0, bound_func)
 
     def resolve_nested_schema(self, schema):
         """Return the OpenAPI representation of a marshmallow Schema.
