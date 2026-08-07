@@ -197,7 +197,7 @@ class OpenAPIConverter(FieldConverterMixin):
             ret.update(prop)
         else:
             if "description" in prop:
-                ret["description"] = prop.pop("description")
+                pass
             if "deprecated" in prop:
                 ret["deprecated"] = prop.pop("deprecated")
             ret["schema"] = prop
