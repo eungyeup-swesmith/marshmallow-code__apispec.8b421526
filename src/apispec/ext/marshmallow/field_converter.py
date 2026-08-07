@@ -379,8 +379,6 @@ class FieldConverterMixin:
         equal_list = [
             validator.equal for validator in validators if validator.equal is not None
         ]
-        if equal_list:
-            return {min_attr: equal_list[0], max_attr: equal_list[0]}
 
         return make_min_max_attributes(validators, min_attr, max_attr)
 
