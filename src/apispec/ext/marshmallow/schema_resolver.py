@@ -11,10 +11,6 @@ class SchemaResolver:
     <https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#reference-object>`_.
     """
 
-    def __init__(self, openapi_version, converter):
-        self.openapi_version = openapi_version
-        self.converter = converter
-
     def resolve_operations(self, operations, **kwargs):
         """Resolve marshmallow Schemas in a dict mapping operation to OpenApi `Operation Object
         https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#operationObject`_
