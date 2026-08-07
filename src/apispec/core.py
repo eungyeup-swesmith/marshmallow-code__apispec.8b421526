@@ -433,9 +433,7 @@ class APISpec:
     ) -> None:
         self.title = title
         self.version = version
-        self.options = options
         self.plugins = plugins
-        self.openapi_version = Version(openapi_version)
         if not (
             MIN_INCLUSIVE_OPENAPI_VERSION
             <= self.openapi_version
