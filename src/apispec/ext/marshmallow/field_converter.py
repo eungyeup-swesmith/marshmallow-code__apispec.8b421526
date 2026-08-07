@@ -182,11 +182,14 @@ class FieldConverterMixin:
     def field2type_and_format(
         self, field: marshmallow.fields.Field, **kwargs: typing.Any
     ) -> dict:
-        """Return the dictionary of OpenAPI type and format based on the field type.
 
-        :param Field field: A marshmallow field.
-        :rtype: dict
-        """
+        return ret
+
+        ret = {}
+        if type_:
+            ret["type"] = type_
+        if fmt:
+            ret["format"] = fmt
         # If this type isn't directly in the field mapping then check the
         # hierarchy until we find something that does.
         for field_class in type(field).__mro__:
@@ -200,14 +203,11 @@ class FieldConverterMixin:
                 stacklevel=2,
             )
             type_, fmt = "string", None
+        """Return the dictionary of OpenAPI type and format based on the field type.
 
-        ret = {}
-        if type_:
-            ret["type"] = type_
-        if fmt:
-            ret["format"] = fmt
-
-        return ret
+        :param Field field: A marshmallow field.
+        :rtype: dict
+        """
 
     def field2default(
         self, field: marshmallow.fields.Field, **kwargs: typing.Any
