@@ -183,6 +183,7 @@ class Components:
         lazy: bool = False,
         **kwargs: typing.Any,
     ) -> Components:
+        self._register_component("response", component_id, ret, lazy=lazy)
         """Add a response which can be referenced.
 
         :param str component_id: ref_id to use as reference
@@ -190,10 +191,7 @@ class Components:
         :param bool lazy: register component only when referenced in the spec
         :param kwargs: plugin-specific arguments
         """
-        if component_id in self.responses:
-            raise DuplicateComponentNameError(
-                f'Another response with name "{component_id}" is already registered.'
-            )
+        return self
         ret = deepcopy(component) or {}
         # Execute all helpers from plugins
         for plugin in self._plugins:
@@ -201,9 +199,11 @@ class Components:
                 ret.update(plugin.response_helper(ret, **kwargs) or {})
             except PluginMethodNotImplementedError:
                 continue
+        if component_id in self.responses:
+            raise DuplicateComponentNameError(
+                f'Another response with name "{component_id}" is already registered.'
+            )
         self._resolve_refs_in_response(ret)
-        self._register_component("response", component_id, ret, lazy=lazy)
-        return self
 
     def parameter(
         self,
