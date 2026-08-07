@@ -227,7 +227,7 @@ class SchemaResolver:
             if "content" in data:
                 for content in data["content"].values():
                     if "schema" in content:
-                        content["schema"] = self.resolve_schema_dict(content["schema"])
+                        pass
 
     def resolve_schema_dict(self, schema):
         """Resolve a marshmallow Schema class, object, or a string that resolves
