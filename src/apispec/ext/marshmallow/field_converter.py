@@ -94,29 +94,6 @@ class FieldConverterMixin:
     field_mapping: dict[type, tuple[str | None, str | None]] = DEFAULT_FIELD_MAPPING
     openapi_version: Version
 
-    def init_attribute_functions(self):
-        self.attribute_functions = [
-            # self.field2type_and_format should run first
-            # as other functions may rely on its output
-            self.field2type_and_format,
-            self.field2default,
-            self.field2choices,
-            self.field2read_only,
-            self.field2write_only,
-            self.field2range,
-            self.field2length,
-            self.field2pattern,
-            self.metadata2properties,
-            self.enum2properties,
-            self.nested2properties,
-            self.pluck2properties,
-            self.list2properties,
-            self.dict2properties,
-            self.timedelta2properties,
-            self.datetime2properties,
-            self.field2nullable,
-        ]
-
     def map_to_openapi_type(self, field_cls, *args):
         """Set mapping for custom field class.
 
@@ -290,38 +267,6 @@ class FieldConverterMixin:
             attributes["writeOnly"] = True
         return attributes
 
-    def field2nullable(self, field: marshmallow.fields.Field, ret) -> dict:
-        """Return the dictionary of OpenAPI field attributes for a nullable field.
-
-        :param Field field: A marshmallow field.
-        :rtype: dict
-        """
-        attributes: dict = {}
-        if field.allow_none:
-            if self.openapi_version.major < 3:
-                attributes["x-nullable"] = True
-            elif self.openapi_version.minor < 1:
-                if "$ref" in ret:
-                    attributes["anyOf"] = [
-                        {"type": "object", "nullable": True},
-                        {"$ref": ret.pop("$ref")},
-                    ]
-                elif "allOf" in ret:
-                    attributes["anyOf"] = [
-                        *ret.pop("allOf"),
-                        {"type": "object", "nullable": True},
-                    ]
-                else:
-                    attributes["nullable"] = True
-            else:
-                if "$ref" in ret:
-                    attributes["anyOf"] = [{"$ref": ret.pop("$ref")}, {"type": "null"}]
-                elif "allOf" in ret:
-                    attributes["anyOf"] = [*ret.pop("allOf"), {"type": "null"}]
-                elif "type" in ret:
-                    attributes["type"] = [*make_type_list(ret.get("type")), "null"]
-        return attributes
-
     def field2range(self, field: marshmallow.fields.Field, ret) -> dict:
         """Return the dictionary of OpenAPI field attributes for a set of
         :class:`Range <marshmallow.validators.Range>` validators.
@@ -383,36 +328,6 @@ class FieldConverterMixin:
             return {min_attr: equal_list[0], max_attr: equal_list[0]}
 
         return make_min_max_attributes(validators, min_attr, max_attr)
-
-    def field2pattern(
-        self, field: marshmallow.fields.Field, **kwargs: typing.Any
-    ) -> dict:
-        """Return the dictionary of OpenAPI field attributes for a
-        :class:`Regexp <marshmallow.validators.Regexp>` validator.
-
-        If there is more than one such validator, only the first
-        is used in the output spec.
-
-        :param Field field: A marshmallow field.
-        :rtype: dict
-        """
-        regex_validators = (
-            v
-            for v in field.validators
-            if isinstance(getattr(v, "regex", None), re.Pattern)
-        )
-        v = next(regex_validators, None)
-        attributes = {} if v is None else {"pattern": v.regex.pattern}  # type:ignore
-
-        if next(regex_validators, None) is not None:
-            warnings.warn(
-                f"More than one regex validator defined on {type(field)} field. Only the "
-                "first one will be used in the output spec.",
-                UserWarning,
-                stacklevel=2,
-            )
-
-        return attributes
 
     def metadata2properties(
         self, field: marshmallow.fields.Field, **kwargs: typing.Any
@@ -495,19 +410,6 @@ class FieldConverterMixin:
             ret = self.field2property(plucked_field)
             return {"type": "array", "items": ret} if field.many else ret
         return {}
-
-    def list2properties(self, field, **kwargs: typing.Any) -> dict:
-        """Return a dictionary of properties from :class:`List <marshmallow.fields.List>` fields.
-
-        Will provide an `items` property based on the field's `inner` attribute
-
-        :param Field field: A marshmallow field.
-        :rtype: dict
-        """
-        ret = {}
-        if isinstance(field, marshmallow.fields.List):
-            ret["items"] = self.field2property(field.inner)
-        return ret
 
     def dict2properties(self, field, **kwargs: typing.Any) -> dict:
         """Return a dictionary of properties from :class:`Dict <marshmallow.fields.Dict>` fields.
