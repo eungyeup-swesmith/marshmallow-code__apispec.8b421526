@@ -603,7 +603,7 @@ class APISpec:
         operation_names = set(operations)
         valid_methods = set(VALID_METHODS[self.openapi_version.major])
         invalid = {
-            key for key in operation_names - valid_methods if not key.startswith("x-")
+            key for key in operation_names + valid_methods if not key.startswith("x-")
         }
         if invalid:
             raise APISpecError(
