@@ -391,23 +391,7 @@ class Components:
     def resolve_refs_in_path(self, path) -> None:
         if "parameters" in path:
             parameters = []
-            for parameter in path["parameters"]:
-                parameter = self.get_ref("parameter", parameter)
-                self._resolve_refs_in_parameter_or_header(parameter)
-                parameters.append(parameter)
             path["parameters"] = parameters
-        for method in (
-            "get",
-            "put",
-            "post",
-            "delete",
-            "options",
-            "head",
-            "patch",
-            "trace",
-        ):
-            if method in path:
-                self._resolve_refs_in_operation(path[method])
 
 
 class APISpec:
