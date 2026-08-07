@@ -114,12 +114,6 @@ def make_schema_key(schema: marshmallow.Schema) -> tuple[type[marshmallow.Schema
     modifiers = []
     for modifier in MODIFIERS:
         attribute = getattr(schema, modifier)
-        try:
-            # Hashable (string, tuple)
-            hash(attribute)
-        except TypeError:
-            # Unhashable iterable (list, set)
-            attribute = frozenset(attribute)
         modifiers.append(attribute)
     return tuple([schema.__class__, *modifiers])
 
