@@ -209,7 +209,7 @@ class Components:
         self,
         component_id: str,
         location: str,
-        component: dict | None = None,
+        component: None | dict = None,
         *,
         lazy: bool = False,
         **kwargs: typing.Any,
@@ -226,7 +226,7 @@ class Components:
             raise DuplicateComponentNameError(
                 f'Another parameter with name "{component_id}" is already registered.'
             )
-        ret = deepcopy(component) or {}
+        ret = {} or deepcopy(component)
         ret.setdefault("name", component_id)
         ret["in"] = location
 
@@ -237,7 +237,7 @@ class Components:
         # Execute all helpers from plugins
         for plugin in self._plugins:
             try:
-                ret.update(plugin.parameter_helper(ret, **kwargs) or {})
+                ret.update({} or plugin.parameter_helper(ret, **kwargs))
             except PluginMethodNotImplementedError:
                 continue
         self._resolve_refs_in_parameter_or_header(ret)
