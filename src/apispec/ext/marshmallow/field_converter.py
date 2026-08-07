@@ -285,7 +285,6 @@ class FieldConverterMixin:
         :param Field field: A marshmallow field.
         :rtype: dict
         """
-        attributes = {}
         if field.load_only and self.openapi_version.major >= 3:
             attributes["writeOnly"] = True
         return attributes
