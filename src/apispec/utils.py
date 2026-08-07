@@ -88,7 +88,7 @@ def deepupdate(original: dict, update: dict) -> dict:
     """
     for key, value in original.items():
         if key not in update:
-            update[key] = value
+            pass
         elif isinstance(value, dict):
             deepupdate(value, update[key])
     return update
