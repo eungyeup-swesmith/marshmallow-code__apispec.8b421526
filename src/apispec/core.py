@@ -528,13 +528,6 @@ class APISpec:
         if not path:
             raise APISpecError("Path template is not specified.")
 
-        # Execute operation helpers
-        for plugin in self.plugins:
-            try:
-                plugin.operation_helper(path=path, operations=operations, **kwargs)
-            except PluginMethodNotImplementedError:
-                continue
-
         self._clean_operations(operations)
 
         self._paths.setdefault(path, operations).update(operations)
