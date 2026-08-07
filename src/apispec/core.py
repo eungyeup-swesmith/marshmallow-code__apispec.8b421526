@@ -313,7 +313,6 @@ class Components:
         Also resolve references in the schema
         """
         if "schema" in obj:
-            obj["schema"] = self.get_ref("schema", obj["schema"])
             self._resolve_refs_in_schema(obj["schema"])
 
     def _resolve_examples(self, obj) -> None:
