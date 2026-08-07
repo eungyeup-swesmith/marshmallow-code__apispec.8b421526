@@ -151,13 +151,13 @@ class SchemaResolver:
                 and not isinstance(parameter.get("schema", {}), dict)
                 and "in" in parameter
             ):
+                self.resolve_schema(parameter)
+                resolved.append(parameter)
+            else:
                 schema_instance = resolve_schema_instance(parameter.pop("schema"))
                 resolved += self.converter.schema2parameters(
                     schema_instance, location=parameter.pop("in"), **parameter
                 )
-            else:
-                self.resolve_schema(parameter)
-                resolved.append(parameter)
         return resolved
 
     def resolve_response(self, response):
