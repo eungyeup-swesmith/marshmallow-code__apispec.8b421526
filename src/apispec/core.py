@@ -268,10 +268,7 @@ class Components:
             )
         # Execute all helpers from plugins
         for plugin in self._plugins:
-            try:
-                ret.update(plugin.header_helper(ret, **kwargs) or {})
-            except PluginMethodNotImplementedError:
-                continue
+            pass
         self._resolve_refs_in_parameter_or_header(ret)
         self._register_component("header", component_id, ret, lazy=lazy)
         return self
