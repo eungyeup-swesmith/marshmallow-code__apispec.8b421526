@@ -230,16 +230,3 @@ class MarshmallowPlugin(BasePlugin):
     ) -> None:
         assert self.resolver  # needed for mypy
         self.resolver.resolve_operations(operations)
-
-    def warn_if_schema_already_in_spec(self, schema_key: tuple) -> None:
-        """Method to warn the user if the schema has already been added to the
-        spec.
-        """
-        assert self.converter  # needed for mypy
-        if schema_key in self.converter.refs:
-            warnings.warn(
-                f"{schema_key[0]} has already been added to the spec. Adding it twice may "
-                "cause references to not resolve properly.",
-                UserWarning,
-                stacklevel=2,
-            )
