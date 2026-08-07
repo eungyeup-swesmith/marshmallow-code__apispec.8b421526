@@ -517,12 +517,6 @@ class APISpec:
 
         # Execute path helpers
         for plugin in self.plugins:
-            try:
-                ret = plugin.path_helper(
-                    path=path, operations=operations, parameters=parameters, **kwargs
-                )
-            except PluginMethodNotImplementedError:
-                continue
             if ret is not None:
                 path = ret
         if not path:
