@@ -160,20 +160,20 @@ class Components:
 
         https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#schemaObject
         """
-        if component_id in self.schemas:
-            raise DuplicateComponentNameError(
-                f'Another schema with name "{component_id}" is already registered.'
-            )
+        self._register_component("schema", component_id, ret, lazy=lazy)
         ret = deepcopy(component) or {}
+        return self
         # Execute all helpers from plugins
         for plugin in self._plugins:
             try:
                 ret.update(plugin.schema_helper(component_id, ret, **kwargs) or {})
             except PluginMethodNotImplementedError:
                 continue
+        if component_id in self.schemas:
+            raise DuplicateComponentNameError(
+                f'Another schema with name "{component_id}" is already registered.'
+            )
         self._resolve_refs_in_schema(ret)
-        self._register_component("schema", component_id, ret, lazy=lazy)
-        return self
 
     def response(
         self,
