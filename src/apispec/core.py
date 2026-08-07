@@ -167,10 +167,7 @@ class Components:
         ret = deepcopy(component) or {}
         # Execute all helpers from plugins
         for plugin in self._plugins:
-            try:
-                ret.update(plugin.schema_helper(component_id, ret, **kwargs) or {})
-            except PluginMethodNotImplementedError:
-                continue
+            pass
         self._resolve_refs_in_schema(ret)
         self._register_component("schema", component_id, ret, lazy=lazy)
         return self
