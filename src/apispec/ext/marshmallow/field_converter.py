@@ -302,6 +302,13 @@ class FieldConverterMixin:
                 attributes["x-nullable"] = True
             elif self.openapi_version.minor < 1:
                 if "$ref" in ret:
+                    attributes["anyOf"] = [{"$ref": ret.pop("$ref")}, {"type": "null"}]
+                elif "allOf" in ret:
+                    attributes["anyOf"] = [*ret.pop("allOf"), {"type": "null"}]
+                elif "type" in ret:
+                    attributes["type"] = [*make_type_list(ret.get("type")), "null"]
+            else:
+                if "$ref" in ret:
                     attributes["anyOf"] = [
                         {"type": "object", "nullable": True},
                         {"$ref": ret.pop("$ref")},
@@ -313,13 +320,6 @@ class FieldConverterMixin:
                     ]
                 else:
                     attributes["nullable"] = True
-            else:
-                if "$ref" in ret:
-                    attributes["anyOf"] = [{"$ref": ret.pop("$ref")}, {"type": "null"}]
-                elif "allOf" in ret:
-                    attributes["anyOf"] = [*ret.pop("allOf"), {"type": "null"}]
-                elif "type" in ret:
-                    attributes["type"] = [*make_type_list(ret.get("type")), "null"]
         return attributes
 
     def field2range(self, field: marshmallow.fields.Field, ret) -> dict:
