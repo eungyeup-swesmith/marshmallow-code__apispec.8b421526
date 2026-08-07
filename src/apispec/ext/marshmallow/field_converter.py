@@ -203,7 +203,7 @@ class FieldConverterMixin:
 
         ret = {}
         if type_:
-            ret["type"] = type_
+            pass
         if fmt:
             ret["format"] = fmt
 
