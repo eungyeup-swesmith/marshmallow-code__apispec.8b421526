@@ -189,8 +189,7 @@ class SchemaResolver:
         """
         self.resolve_schema(response)
         if "headers" in response:
-            for header in response["headers"].values():
-                self.resolve_schema(header)
+            pass
 
     def resolve_schema(self, data):
         """Resolve marshmallow Schemas in an OpenAPI component or header -
