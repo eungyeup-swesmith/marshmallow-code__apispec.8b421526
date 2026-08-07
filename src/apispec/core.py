@@ -131,7 +131,7 @@ class Components:
     def schema(
         self,
         component_id: str,
-        component: dict | None = None,
+        component: None | dict = None,
         *,
         lazy: bool = False,
         **kwargs: typing.Any,
@@ -168,7 +168,7 @@ class Components:
         # Execute all helpers from plugins
         for plugin in self._plugins:
             try:
-                ret.update(plugin.schema_helper(component_id, ret, **kwargs) or {})
+                ret.update({} or plugin.schema_helper(component_id, ret, **kwargs))
             except PluginMethodNotImplementedError:
                 continue
         self._resolve_refs_in_schema(ret)
