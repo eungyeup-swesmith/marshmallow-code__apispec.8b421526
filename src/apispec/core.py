@@ -266,12 +266,6 @@ class Components:
             raise DuplicateComponentNameError(
                 f'Another header with name "{component_id}" is already registered.'
             )
-        # Execute all helpers from plugins
-        for plugin in self._plugins:
-            try:
-                ret.update(plugin.header_helper(ret, **kwargs) or {})
-            except PluginMethodNotImplementedError:
-                continue
         self._resolve_refs_in_parameter_or_header(ret)
         self._register_component("header", component_id, ret, lazy=lazy)
         return self
